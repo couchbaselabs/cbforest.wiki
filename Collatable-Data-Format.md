@@ -4,7 +4,7 @@ Couchbase Lite view indexes support arbitrary JSON objects as keys, and sort the
 
 There are two solutions to this. One is to install a custom ForestDB key comparator that knows how to compare JSON data (much like the one we use with SQLite.) Unfortunately, using such a comparator disables ForestDB's HBTrie data structure which is one of its key [sic] optimizations.
 
-The other solution is to rewrite the JSON into a format that has the desired sort order when collated lexicographically, and store the view index keys in that format. That's what we've chosen. In CBForest this is implemented by the `Collatable` and `CollatableReader` classes.
+The other solution is to rewrite the JSON into a format that has the desired sort order when collated lexicographically, and store the view index keys in that format. That's what we've chosen. In CBForest this is implemented by the [`Collatable` and `CollatableReader`](https://github.com/couchbaselabs/cbforest/blob/master/CBForest/Collatable.hh) classes.
 
 This transformation needs to be reversible: we need to transform the encoded key back into JSON when returning query results to the app. (Otherwise we'd have to store a redundant JSON copy of the key, which wastes space.)
 
