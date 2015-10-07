@@ -10,7 +10,7 @@ This transformation needs to be reversible: we need to transform the encoded key
 
 ## Data Format
 
-Each JSON data item is prefixed with a tag byte. This identities the type of item, and also enforces the relative ordering of types.
+Each JSON data item begins with a tag byte. This identities the type of item, and also enforces the relative ordering of types.
 
 |Type|Tag|
 |----|---|
