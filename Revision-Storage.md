@@ -50,7 +50,7 @@ The document body consists of a sequence of one or more revision entries, follow
 |Body|variable|Revision body JSON (only if HasData flag)|
 |Body Offset|uvarint|File offset to find body (only if HasBodyOffset flag)|
 
-## Revision Flags
+### Revision Flags
 
 The following are the flags in a revision entry:
 
@@ -68,7 +68,7 @@ If the `HasBodyOffset` flag is set, the revision entry has a `BodyOffset` field 
 
 (For source code, see [RevTree.cc](https://github.com/couchbaselabs/cbforest/blob/master/CBForest/RevTree.cc).)
 
-## Loading Revision Bodies
+### Loading Revision Bodies
 
 To conserve space and time, CBForest only stores the bodies of leaf revisions. So when a new revision is added to a document, the new document written out no longer contains the body of the formerly-current revision. However, since ForestDB databases are append-only, that body still exists in the file (for a while) as part of the older saved document. CBForest takes advantage of this. When it updates a document and removes the inline body of a revision, it adds a `BodyOffset` field containing the offset of the _current_ document, i.e. the one it's replacing.
 
